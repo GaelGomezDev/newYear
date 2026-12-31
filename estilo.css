@@ -1,0 +1,49 @@
+:root{--noche:#1d0b38;--violeta:#7b3fe4;--oro:#ffd166;--rojo:#d62846;--nieve:#fff8ef}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 50% 0,#43207a,var(--noche) 70%) fixed;color:var(--nieve);font:18px/1.6 Nunito,sans-serif;text-align:center;min-height:100vh;overflow-x:hidden}
+h1,h2{font-family:'Mountains of Christmas',cursive;color:var(--oro);line-height:1.15}
+h1{font-size:clamp(2.6rem,11vw,5.5rem)}
+h2{font-size:clamp(1.8rem,7vw,2.8rem)}
+#cielo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.luces{position:fixed;top:0;left:0;right:0;height:16px;z-index:6;background:radial-gradient(circle,var(--oro) 5px,transparent 6px) 0 0/90px 16px,radial-gradient(circle,var(--rojo) 5px,transparent 6px) 30px 0/90px 16px,radial-gradient(circle,#a970ff 5px,transparent 6px) 60px 0/90px 16px;animation:titilar 1.6s infinite alternate}
+@keyframes titilar{to{opacity:.45}}
+.pantalla{display:none;min-height:100vh;padding:48px 16px 80px;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.pantalla.activa{display:flex}
+button{font:700 1.05rem Nunito,sans-serif;background:var(--rojo);color:var(--nieve);border:3px solid var(--oro);border-radius:40px;padding:12px 28px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button[hidden]{display:none}
+.chico{position:fixed;z-index:8;bottom:14px;font-size:.8rem;padding:6px 14px;border-width:1px;background:#1d0b38cc}
+#saltar{left:50%;transform:translateX(-50%);white-space:nowrap}
+#sonido{right:10px}
+#escena{width:100%;display:flex;flex-direction:column;align-items:center;gap:20px;animation:entra 1s}
+@keyframes entra{from{opacity:0;transform:scale(.96)}}
+.completa{position:fixed;inset:0}
+.completa img,.completa .falta{width:100%;height:100%;object-fit:contain;background:#12051f}
+.completa+.texto{position:fixed;bottom:70px;width:min(92%,600px)}
+.texto,.tarjeta{background:var(--nieve);color:var(--noche);border:5px double var(--rojo);border-radius:14px;padding:16px 22px;max-width:600px}
+.tarjeta h2{color:var(--rojo)}
+.pegadas{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.foto{position:relative;background:#fff;padding:10px 10px 34px;width:min(72vw,300px);transform:rotate(-4deg);box-shadow:0 12px 30px #0008}
+.foto:nth-child(2){transform:rotate(3deg)}
+.foto:before{content:"";position:absolute;top:-12px;left:35%;width:30%;height:24px;background:var(--oro);opacity:.85}
+.foto:after{content:"❄";position:absolute;bottom:2px;right:12px;color:var(--violeta);font-size:1.4rem}
+.foto img,.foto .falta{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.falta{display:grid;place-items:center;background:linear-gradient(135deg,var(--violeta),var(--rojo));color:#fff}
+#reloj{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#reloj div{background:var(--violeta);border:3px solid var(--oro);border-radius:14px;width:80px;padding:10px 0;font-size:.8rem}
+#reloj b{display:block;font-size:2.2rem}
+section{width:min(100%,640px);background:#ffffff14;border-top:5px solid var(--rojo);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+ul{list-style:"🎄 ";text-align:left;padding-left:28px}
+#uvas,#cupones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#uvas button{width:58px;height:64px;padding:0;border-radius:50%;background:var(--violeta)}
+#uvas button.lista{background:var(--oro);color:var(--noche)}
+#cupones button{width:min(100%,280px);border-style:dashed;border-radius:10px;min-height:80px}
+#destello{position:fixed;inset:0;z-index:4;background:radial-gradient(circle,#fff,var(--oro) 35%,var(--rojo) 65%,var(--violeta));animation:boom 1.6s forwards;pointer-events:none}
+@keyframes boom{0%{clip-path:circle(0)}50%{clip-path:circle(150%);opacity:1}100%{clip-path:circle(150%);opacity:0}}
+@media(max-width:600px){.pegadas .foto:nth-child(n){width:42vw}.pegadas .foto:only-child{width:80vw}}
+@media(prefers-reduced-motion:reduce){.luces,#escena{animation:none}}
+textarea{width:100%;font:1rem/1.6 Nunito,sans-serif;padding:12px;border:4px double var(--rojo);border-radius:12px;background:var(--nieve);color:var(--noche);resize:vertical}
+textarea[hidden]{display:none}
+#suCarta{white-space:pre-wrap;overflow-wrap:anywhere}
+label{font-size:.85rem;max-width:100%}
+input{max-width:100%}

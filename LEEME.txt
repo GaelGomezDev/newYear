@@ -1,0 +1,3 @@
+1. Fotos en la carpeta "fotos" (1.jpg, 2.jpg...). Música: musica/cancion.mp3
+2. Textos, planes, ideas y cupones: contenido.js (abrilo con el Bloc de notas o VS Code)
+3. Abrí index.html. Para probar la cuenta regresiva: index.html?prueba

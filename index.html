@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para vos, este Año Nuevo</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="cielo"></canvas>
+<div class="luces" aria-hidden="true"></div>
+
+<main id="inicio" class="pantalla activa">
+  <h1 id="para"></h1>
+  <p>Tengo un regalo para vos. Subí el volumen.</p>
+  <button id="abrir">Abrir el regalo</button>
+</main>
+
+<main id="cine" class="pantalla">
+  <div id="escena"></div>
+  <button id="saltar" class="chico">Saltar cinemática</button>
+</main>
+
+<main id="espera" class="pantalla">
+  <h2 id="titEspera">Falta muy poquito</h2>
+  <div id="reloj"></div>
+  <p id="msjEspera">Esperemos juntos a que llegue.</p>
+  <button id="explotar" hidden>Recibir el año nuevo</button>
+</main>
+
+<main id="nuevo" class="pantalla">
+  <h1 id="saludo"></h1>
+  <p id="mensajeNuevo"></p>
+  <section><h2>Nuestros planes</h2><ul id="planes"></ul></section>
+  <section><h2>Ideas para hacer</h2><ul id="ideas"></ul></section>
+  <section><h2>Las 12 uvas</h2><p>Tocá una uva por mes.</p><div id="uvas"></div><p id="deseo" aria-live="polite"></p></section>
+  <section><h2>El frasco</h2><button id="frasco">Sacar un papelito</button><p id="papel" aria-live="polite"></p></section>
+  <section><h2>Cupones 2027</h2><p>Tocá para descubrirlos.</p><div id="cupones"></div></section>
+  <section><h2>Carta para el futuro</h2><button id="carta">Abrir la carta</button><p id="textoCarta" aria-live="polite"></p></section>
+  <section><h2>Tu carta para mí</h2>
+    <p id="estadoCarta" aria-live="polite"></p>
+    <textarea id="miCarta" rows="8" aria-label="Tu carta" placeholder="Escribí tu carta acá..."></textarea>
+    <button id="sellar">Sellar la carta</button>
+    <button id="bajar" hidden>Descargar carta sellada</button>
+    <button id="leer" hidden>Abrir carta</button>
+    <p id="suCarta"></p>
+    <label>¿Tenés el archivo de la carta? Cargalo acá <input type="file" id="cargar" accept=".carta"></label>
+  </section>
+</main>
+
+<button id="sonido" class="chico" hidden>Silenciar</button>
+<audio id="audio" loop></audio>
+<script src="contenido.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
